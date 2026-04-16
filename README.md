@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💈 Barbearia Nobre
 
-## Getting Started
+Landing page moderna e responsiva de uma barbearia com estética vintage, desenvolvida como projeto de portfólio. O projeto foi construído do zero com foco em boas práticas de desenvolvimento front-end, design mobile-first e componentização com React.
 
-First, run the development server:
+🔗 **[Ver projeto ao vivo](#)** · 🎨 **[Protótipo no Figma](https://www.figma.com/design/a3s17aV2i4bAV01zsPlJbL)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 📸 Preview
+
+> _Screenshots serão adicionadas após o deploy_
+
+---
+
+## 🎯 Sobre o Projeto
+
+A **Barbearia Nobre** é uma landing page fictícia criada com o objetivo de praticar e demonstrar habilidades em desenvolvimento front-end moderno. O design foi pensado para transmitir sofisticação e tradição, usando uma paleta de cores escuras com detalhes em dourado.
+
+O projeto foi planejado no **Figma** antes de ser codado — simulando um fluxo real de trabalho onde o desenvolvedor recebe um design e o implementa com fidelidade.
+
+### O que a página tem
+
+- **Navbar** responsiva com menu hambúrguer animado no mobile
+- **Hero** com animação de entrada em cascata usando `useEffect`
+- **Stats** com números da barbearia em grid responsivo
+- **Serviços** com cards e dados gerenciados por array
+- **Galeria** com grid assimétrico de fotos
+- **Formulário de contato** com agendamento
+- **Footer** com informações e redes sociais
+
+---
+
+## 🚀 Tecnologias
+
+| Tecnologia | Uso |
+|---|---|
+| [Next.js 15](https://nextjs.org/) | Framework React com App Router |
+| [TypeScript](https://www.typescriptlang.org/) | Tipagem estática |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Estilização utility-first |
+| [Figma](https://figma.com/) | Prototipação do design |
+
+---
+
+## 🧠 Conceitos praticados
+
+Este projeto foi desenvolvido com foco em aprendizado progressivo. Cada componente introduziu um conceito novo:
+
+- **Componentização** — cada seção da página é um componente independente com responsabilidade única
+- **TypeScript** — interfaces para tipagem de props e dados, tornando o código mais seguro e legível
+- **`useState`** — controle do menu hambúrguer e campos do formulário
+- **`useEffect`** — animação de entrada no Hero com limpeza de timer (cleanup function)
+- **Mobile-first** — layout construído primeiro para mobile, adaptado para desktop com prefixos `md:` e `lg:`
+- **Separação de dados** — conteúdos como serviços e depoimentos vivem em `data/content.ts`, separados do visual
+- **`next/image`** — otimização automática de imagens com lazy loading e formato WebP
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── layout.tsx        # Fonte global, metadata e estrutura raiz
+│   ├── page.tsx          # Página principal — importa e organiza as seções
+│   └── globals.css       # Estilos globais e tokens de cor (Tailwind v4)
+├── components/
+│   ├── Navbar.tsx        # Barra de navegação com menu mobile
+│   ├── Hero.tsx          # Seção principal com animação de entrada
+│   ├── Stats.tsx         # Números da barbearia
+│   ├── Services.tsx      # Cards de serviços
+│   ├── Gallery.tsx       # Grid de fotos
+│   ├── Testimonials.tsx  # Depoimentos de clientes
+│   ├── Contact.tsx       # Formulário de agendamento
+│   └── Footer.tsx        # Rodapé
+├── types/
+│   └── index.ts          # Interfaces TypeScript do projeto
+└── data/
+    └── content.ts        # Dados dos serviços, stats e depoimentos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Design
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O design foi criado no Figma com dois frames: **mobile (375px)** e **desktop (1440px)**, antes de qualquer linha de código ser escrita. A paleta de cores foi definida como tokens customizados no Tailwind:
 
-## Learn More
+| Token | Cor | Uso |
+|---|---|---|
+| `ouro` | `#c9a84c` | Destaques, títulos, botão primário |
+| `carvao` | `#1a1008` | Fundo principal |
+| `carvao-escuro` | `#110a04` | Fundo de seções alternadas |
+| `creme` | `#f5f0e8` | Textos principais |
+| `muted` | `#a89070` | Textos secundários e descrições |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 💻 Como rodar localmente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Clone o repositório
+git clone https://github.com/PabloJDev/barbearia-nobre.git
 
-## Deploy on Vercel
+# Entre na pasta
+cd barbearia-nobre
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Instale as dependências
+npm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Rode o servidor de desenvolvimento
+npm run dev
+```
+
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
+
+---
+
+## 📌 Status
+
+🚧 **Em desenvolvimento** — componentes sendo adicionados progressivamente.
+
+- [x] Setup do projeto (Next.js + TypeScript + Tailwind v4)
+- [x] Protótipo no Figma (mobile + desktop)
+- [x] Navbar com menu hambúrguer
+- [x] Hero com animação de entrada
+- [x] Stats
+- [ ] Services
+- [ ] Gallery
+- [ ] Testimonials
+- [ ] Contact
+- [ ] Footer
+- [ ] Deploy na Vercel
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Pablo Santos**, estudante de Análise e Desenvolvimento de Sistemas (ADS) na Uninassau — Recife, PE.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-pablo--jorge07-blue?style=flat&logo=linkedin)](https://linkedin.com/in/pablo-jorge07)
+[![GitHub](https://img.shields.io/badge/GitHub-PabloJDev-gray?style=flat&logo=github)](https://github.com/PabloJDev)
